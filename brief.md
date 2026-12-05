@@ -30,12 +30,170 @@ from the image alone; 4) faithful, no hype; 5) clean composition readable at
   bytes. At most 10 submissions a day, 20 in all; the last submission
   before the deadline is the final entry.
 
-## This entry — v2 winner-template rebuild (29 stories)
-`entry.png` is 1024×1024, **169,188 bytes**, md5
-**9372943dc5497fb5d9d71117366d9392**, drawn by `render.py` (Pillow,
+## This entry — v7 Azure Kernel redesign (29 stories, content unchanged from v6)
+`entry.png` is 1024×1024, **171,532 bytes**, md5
+**613167b209f031bdb305ba1dcc009a61**, drawn by `render.py` (Pillow,
 embedded strings, deterministic — two runs byte-identical, verified
 2026-12-05). `main.py` copies it to `/output/entry.png` (verified: same
 md5 after running `main.py`).
+
+## What changed in v7 (redesign to the #1-ranked "Azure Kernel"
+architecture — no story, headline, number or source changed)
+- **Airy grid, not crowded boxes:** the v6 fully-bordered cards are
+  gone. Every card sits on the cream paper with generous inner padding,
+  separated by whitespace and clean 1px charcoal dividers (#2A2D34);
+  no shared border lines run cards together, and a clear gutter sits
+  between the two secondary rows.
+- **Masthead like Azure Kernel:** dark charcoal banner, kicker
+  left-aligned ("ONE DAY · ONE PAGE · THE WORLD'S NEWS OF"), large bold
+  white serif "Friday, 4 December 2026" left-aligned, and a right-side
+  stats block ("29 stories" gold / "6 CONTINENTS · 13 PICTURED" /
+  "ALL DATED 4 DEC · TIMES UTC"). Directly under the banner, a red
+  ticker line: "Kyiv mourns 13 · Papua toll hits 62 · Hormuz tankers
+  hit · US jobs −6,000 · Sarov blast kills 5".
+- **FRIDAY IN NUMBERS strip:** crimson label block, 7 metric columns
+  with large bold CHARCOAL tabular numbers (62 / 13 / 3 / 5 / −6,000 /
+  +2.05°C / $6bn). **The v5 typo is fixed: the label reads "Kyiv
+  mourned"** (guarded by an assert in render.py; the literal typo string
+  appears nowhere in the rendered data — verified by runtime string
+  checks against brief.md).
+- **Three hero cards:** red circular number badges (1/2/3) top-left of
+  each 16:9 illustration, black chips top-right ("DAY OF MOURNING" /
+  "3 TANKERS HIT" / "62 DEAD"). Illustrations in Azure Kernel's crisp
+  flat-vector style: half-mast Ukrainian flag + 13 glowing candles;
+  aerial Hormuz map with three tankers + red mine starbursts; Papua
+  valley at dusk now with small red-roofed houses, smoke plumes and a
+  low sun. Source line + pill badge at bottom-right of each hero.
+- **Ten secondary cards:** black chips top-right of each
+  mini-illustration carrying the key figure ("5 KILLED", "500 TROOPS",
+  "3 OFFICERS", "FAKE", "−6,000", "+2.05°C", "10", "$6BN", "2029",
+  "PIPELINE") — the big red in-box figures from v5 are gone; icons are
+  centred left of the chip so nothing overlaps.
+- **Lower split SWAPPED vs v6, like Azure Kernel:** world map on the
+  LEFT ("WHERE THE NEWS HAPPENED · PINS 1–13", red pins 1–3, charcoal
+  pins 4–13, legend "red = the three lead stories"), dark charcoal
+  ALSO box on the RIGHT ("ALSO ON FRIDAY 4 DECEMBER · 14–29", 16 items
+  in 2 columns of 8, gold numbers, cream text).
+- **DATE CHECK box:** thin crimson border, exact text (DATE CHECK +
+  EXCLUDED + ALL SOURCES inside the box).
+- **Footer key bar:** coloured chips with definitions in one horizontal
+  line — [OFFICIAL] authority's own word | [CONFIRMED] 2+ outlets |
+  [REPORTED] one source's account | [CLAIM] one side, unverified —
+  and the right-aligned italic note "Drawings are illustrations, not
+  photos · sources as labelled".
+- **Verification:** no truncation warnings; visual check at full size,
+  300px thumbnail, and 2× crops (masthead/ticker, hero 1, hero 2,
+  secondary grid, map, ALSO, DATE CHECK box, footer key bar) — no
+  clipped or overlapping text anywhere, all 13 map pins readable,
+  masthead date / numbers / big headlines readable at 300px, footer
+  ends at y=998 inside the frame. Runtime string checks confirmed all
+  13 headlines, the numbers strip, the ticker, all chips and all 16
+  ALSO items word-for-word against brief.md.
+
+## What changed in v6 (full rebuild to the user's exact museum-grade brief — no story, headline, number or source changed)
+- **New visual system (Economist / Monocle data-journalism front page):** warm archival newsprint cream `#F6F3EC`, razor-sharp 1px charcoal dividers `#2A2D34`, generous padding everywhere; Liberation Serif Bold headlines (classic editorial serif), Liberation Sans for numbers/summaries/badges; cohesive muted palette — charcoal `#181A1F`, crimson `#B92B27`, slate teal `#2B5B6C`, sage `#2E7D32`, muted amber `#C88A1E`.
+- **Masthead:** dark charcoal banner with small gold tracked kicker "ONE DAY · ONE PAGE · THE WORLD'S NEWS OF", large bold white serif "Friday, 4 December 2026", and a light-cream subtitle band below ("29 SOURCED STORIES · 13 DRAWN SCENES · 6 CONTINENTS · ALL TIMES UTC").
+- **Numbers strip:** crimson "FRIDAY IN NUMBERS" block, 7 metric columns with large bold crimson tabular numbers (62 / 13 / 3 / 5 / −6,000 / +2.05°C / $6bn).
+- **Three hero illustrations, rich 16:9 flat-vector scenes (313×176), each with a clean circular number badge:** (1) half-mast blue-and-yellow Ukrainian flag against a somber twilight gradient sky, 13 glowing memorial candles in a row; (2) aerial stylised Strait of Hormuz map — three dark oil tankers in deep teal water, red mine starbursts near the hulls, tan land top and bottom; (3) Papua mountain valley at dusk — layered ridge silhouettes, rising smoke plumes, low amber sun. Headlines/summaries/sources word-for-word from the brief (Why-it-matters lines inline in the summaries).
+- **Ten secondary cards (2 rows × 5, fully bordered, clear gutter between rows):** each with a crisp minimalist mini-illustration + its data figure in bold crimson (5 factory, 500 shield, 3 radar, FAKE waveform doc, −6,000 bars, +2.05°C thermometer + vector up-arrow, 10 barricade, $6bn rising chart, 2029 ship + calendar, 13 pipeline + leaf); badge colours per the brief — CONFIRMED sage, OFFICIAL slate teal, REPORTED amber, CLAIM crimson. Arrows are drawn as vector shapes, never font glyphs.
+- **Lower split:** dark charcoal ALSO box (gold header "ALSO ON FRIDAY 4 DECEMBER · 14–29", gold numbers, cream text, 16 items in 2 columns of 8) + light world map ("WHERE THE NEWS HAPPENED · PINS 1–13", legend "red = the three lead stories") with red pins 1–3 for the leads and charcoal pins 4–13 for the secondary stories.
+- **Footer:** DATE CHECK + EXCLUDED as one flowing paragraph, ALL SOURCES on one line, badge legend strip (CONFIRMED / OFFICIAL / REPORTED / CLAIM with definitions), right-aligned italic note "All pictures are hand-drawn editorial illustrations, not photographs. Figures as reported on the day; nothing invented."
+- **Two defects caught and fixed on visual check:** (a) the small cards' source lines were clipped by the bottom frame edge — rows re-spaced to a 140px pitch with the frame at +134 and the text block moved up, so every source line now sits fully inside its frame; (b) the Europe/Gulf map pins piled on one another (pins 7/10/12 unreadable) — leader offsets re-spread (no two pin centres closer than ~13px) and pin radius reduced 6→5.
+- Visual check (full size, 300px thumbnail, 2x crops of masthead, hero 1, card 4, ALSO + map, footer): no clipped or overlapping text anywhere, no truncation warnings from the script, masthead date / numbers / big headlines readable at 300px, footer ends at y=996 inside the frame.
+
+## What changed in v5 (visual richness + contrast only — no story, headline, number or source changed)
+User feedback on v4 (picture too sparse/simple, contrast not strong
+enough, the two small-card rows ran together in the middle):
+- **Every illustration now carries its story's number/arrow.**
+  A bold red annotation with a white halo sits inside each of the 13
+  illustration boxes, at the left, with the motif shifted right into
+  the remaining space: 1 Kyiv "13" (candles), 2 Hormuz "3" (tanker +
+  explosion star), 3 Papua "62" (mountains), 4 Sarov "5" (atom),
+  5 Gaza "500" (shield), 6 Houthi "3" (missile), 7 Kremlin "FAKE"
+  (crossed-out chat bubble), 8 US jobs "-6,000" (down-trend chart
+  with red arrow), 9 climate "+2.05°C ↑" (thermometer), 10 Lebanon
+  red no-entry disc (blocked road), 11 Anthropic "$6bn" (up-trend
+  chart with red arrow), 12 shipping "2029" (ship), 13 Carney "→"
+  (leaf). Every figure already appears in that story's headline or
+  summary — nothing new invented. Annotations never touch the headline
+  text; they live inside the illustration boxes only.
+- **Stronger contrast overall.** Every illustration background is
+  saturation-boosted (saturation raised to at least 0.22, value pulled
+  down slightly), so the boxes read vivid — deeper blues, stronger
+  greens/ochres — against the paper. The FRIDAY IN NUMBERS figures
+  are now red, like the winners'. Masthead dark bar, red label block,
+  badge chips, dark ALSO block and light map are unchanged; small body
+  text stays dark on light paper.
+- **The two small-card rows are separated.** Row pitch 128 → 137px,
+  so the rows no longer share a border line in the middle — a clear
+  8px paper gutter now sits between the two rows' frames. The 8px was
+  reclaimed by shaving the big illustration boxes 88 → 80px (their
+  text still ends well above the divider rule); no text shrank, no
+  story dropped.
+- Visual check (full size, 300px thumbnail, 2x crops of the big
+  illustrations, the row gutter, and small-card row 2): all 13
+  annotations clear with nothing clipped or overlapping text, the
+  gutter reads as a clean white gap, masthead date / red numbers /
+  big headlines stay readable at 300px, footer and map unchanged.
+
+## What changed in v4 (layout/palette only — no story, headline, number or source changed)
+User feedback on v3 (three tweaks):
+- Every small card (stories 4–13) now has a thin dark 2px border
+  around its whole block — illustration + headline + summary + source
+  line — so each small story reads as one boxed card. The border is
+  drawn 2px OUTSIDE the text box on purpose: the text keeps its full
+  184px wrap width (cards 10 and 13 already fill it exactly at 2
+  lines — measured: any narrower box would push them to 3 lines and
+  truncate them), so the frame must not eat into the text. Rows share
+  the middle line exactly; columns keep a 6px gap. First attempt drew
+  the border inside the text box and clipped the first letters of the
+  tag/headline/summary/source lines — caught on a 2x zoom check and
+  fixed by moving the border outward.
+- The "WHERE THE NEWS HAPPENED" map panel is back to LIGHT (the v3
+  dark navy is out): light beige panel, tan land, dark outlines, dark
+  header text, red pins with white numbers.
+- The ALSO block (stories 14–29, bottom-left beside the map) is now
+  a dark panel in the masthead's near-black `#111418`: header and item
+  numbers in gold, item text in cream, at unchanged sizes — padding
+  came from the white gutters (panel edges 24/660/742/878), not from
+  the text. Top and bottom of the page are now both anchored by dark
+  bars (masthead + ALSO block), like the winners.
+- Everything else from v3 is unchanged: dark masthead bar with gold
+  kicker + cream date, FRIDAY IN NUMBERS red label block, badge chips,
+  red region tags, paper background, DATE CHECK footer (stays light).
+- Visual check (full size, 300px thumbnail, 2x zoom crops of cards 4,
+  9, 10, 13, the ALSO block and the map): every small card shows a
+  complete border with nothing clipped, the map is light with all 13
+  pins readable, the ALSO dark block's white text is fully legible
+  with no overflow, masthead date/numbers/big headlines stay readable
+  at 300px.
+
+## What changed in v3 (palette only — no story, headline, number or source changed)
+User feedback after seeing the top-3 winners' images (their contrast is
+much stronger: one long dark top bar, dark bottom-right, popping font
+colours):
+- Masthead is now one full-width near-black bar `#111418`, with the
+  kicker "THE WORLD IN ONE IMAGE" in gold, the date "Friday, 4 December
+  2026" in large cream serif, the count line in light grey, and a 3px
+  red rule under the bar.
+- "FRIDAY IN NUMBERS" label is now a solid red block with white text;
+  the 7 numbers stay dark ink, captions a darker grey.
+- Every card's status badge is now a solid colour chip with white text
+  at the right of the tag line (CONFIRMED green, OFFICIAL blue,
+  REPORTED ochre, CLAIM red); the source line underneath keeps "Fri 4
+  Dec · source" in grey.
+- The "WHERE THE NEWS HAPPENED" map panel is now dark navy `#16283f`
+  with tan land, light leader lines and red pins with white numbers —
+  a dark block anchoring the bottom-right, like the winners.
+- ALSO header is red with a dark rule under it; ALSO item numbers are
+  red bold. Footer labels (DATE CHECK / EXCLUDED / ALL SOURCES) are
+  red bold, and the legend's badge words carry their chip colours.
+- Paper background, flat hand-drawn illustrations and all text
+  positions are unchanged; small body text stays dark on light paper.
+- Visual check (full size, 300px thumbnail, zoomed crops of the
+  numbers strip, map and footer): dark bars solid and even, white text
+  on dark fully legible, all 13 map pins readable, footer fits inside
+  the frame, nothing clipped or overlapping.
 
 Winner-template research (live on make.fun, 2026-12-05 20:41–42): the
 Dec 3 champion won with 29 stories / 13 drawn scenes (83.27% final); the
@@ -158,14 +316,14 @@ AP world wire, 4 Dec; Reuters, 4 Dec; Xinhua, 4 Dec.
    https://github.com/kris-2778/news-image-20261204 (public). Four
    files are already in it from the v1 upload: `main.py`, `README.md`,
    `brief.md`, `LICENSE` (MIT).
-2. **Re-upload the four changed files** (the v1 versions in the repo
-   are stale — the repo's brief.md/README.md still describe 9 stories):
-   `entry.png` (v2, md5 9372943dc5497fb5d9d71117366d9392), `render.py`
-   (v2), `brief.md` (this file, v2), `README.md` (v2). `main.py` and
-   `LICENSE` are unchanged and need no re-upload. (Note: the first
-   attempt to upload entry.png/render.py failed 3× with
-   `input_grant_size_mismatch` — the file grants broke; re-grant fresh
-   versions and upload the v2 files.)
+2. **Re-upload the three changed files** (the repo currently holds the
+   v2 files from commit 7827fee): `entry.png` (v7, md5
+   613167b209f031bdb305ba1dcc009a61), `render.py` (v7), `brief.md`
+   (this file, v7). `main.py`, `README.md` and `LICENSE` are unchanged
+   from v2 and need no re-upload. (Note: the first attempt to upload
+   entry.png/render.py failed 3× with `input_grant_size_mismatch` —
+   the file grants broke; re-grant fresh versions and upload the v7
+   files.)
 3. Submit on make.fun (account @quiet-walrus-43-5998, Google
    lazy153580@gmail.com; payout wallet 4Sa8…wufQ already linked), attaching
    the coding-agent transcripts of the build sessions.
@@ -173,8 +331,10 @@ AP world wire, 4 Dec; Reuters, 4 Dec; Xinhua, 4 Dec.
    before the deadline counts.
 
 ## What is NOT done yet
-- The v2 files (entry.png, render.py, brief.md, README.md) have not
-  been uploaded to the repo yet (see step 2 above).
+- The v7 files (entry.png, render.py, brief.md) have not been uploaded
+  to the repo yet — the repo currently holds the v2 files (commit
+  7827fee, 2026-12-05 20:52). Re-upload the three v7 files (see step 2
+  above) before submitting.
 - Nothing has been submitted to make.fun.
 - The next edition ("Sum up 5 December's world news") opens after this one
   closes and ends Monday 7 Dec 2026, 08:00 Beijing — a second shot with the
