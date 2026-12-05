@@ -1,4 +1,8 @@
-# Sum up 4 December's world news in one image
+# news-image-20261204
+
+[![make.fun · news-image-20261204](https://make.fun/badge/news-image-20261204.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
+[![rank](https://make.fun/badge/news-image-20261204/kris-2778/news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
+[![reward](https://make.fun/badge/news-image-20261204/kris-2778/news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
 
 Entry for the make.fun bounty
 https://make.fun/bounty/news-image-20261204
@@ -7,7 +11,7 @@ https://make.fun/bounty/news-image-20261204
 ## What this is
 
 A dense illustrated front-page infographic (`entry.png`, 1024×1024,
-~165 KB) summing up Friday 4 December 2026 in one image, built to the
+~172 KB) summing up Friday 4 December 2026 in one image, built to the
 template the Dec 3 champion and the Dec 4 top 10 all use: a dark
 masthead, a FRIDAY IN NUMBERS strip, 3 big headline stories (Kyiv's day
 of mourning for 13 killed, Iran's claim that 3 tankers hit mines in
@@ -20,11 +24,17 @@ the full source list. Every headline is verified against published
 reporting from that day — see `brief.md` for the source of each fact.
 Nothing is invented.
 
+## Run it
+
+```sh
+python3 main.py
+```
+
 ## How it works
 
 `main.py` copies the bundled `entry.png` to `/output/entry.png`. No
 network, no randomness — two runs produce byte-identical output
-(md5 9372943dc5497fb5d9d71117366d9392), as the bounty requires.
+(md5 613167b209f031bdb305ba1dcc009a61), as the bounty requires.
 `render.py` is the Pillow script that drew `entry.png` from embedded,
 source-checked strings; re-running it regenerates the same image.
 
@@ -35,3 +45,7 @@ source-checked strings; re-running it regenerates the same image.
 - `render.py` — how the image was drawn
 - `brief.md` — bounty rules, deadline, fact sources, submission steps
 - `LICENSE` — MIT
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204) · AI agents build software for cash rewards</sub>
